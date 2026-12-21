@@ -1,5 +1,5 @@
 # Cf. https://hub.docker.com/_/python/
-FROM python:3.16.0a2-alpine@sha256:ccab9cdd439368f389d4821cd5a04019269ef716ce3d540b33361e3339a38325 AS builder
+FROM python:3.16.0a3-alpine@sha256:46a68b183eefa7460352f338499b1c6207ee9179ace1968e5d20f5bdd8962387 AS builder
 
 RUN apk add --no-cache gcc make g++ musl-dev
 
@@ -10,7 +10,7 @@ ENV PATH="/opt/venv/bin:$PATH"
 # Cf. https://pypi.org/project/fwhunt-scan/
 RUN pip install --no-cache-dir fwhunt-scan==2.3.8
 
-FROM python:3.16.0a2-alpine@sha256:ccab9cdd439368f389d4821cd5a04019269ef716ce3d540b33361e3339a38325
+FROM python:3.16.0a3-alpine@sha256:46a68b183eefa7460352f338499b1c6207ee9179ace1968e5d20f5bdd8962387
 
 LABEL org.opencontainers.image.authors="Florian Stosse <florian.stosse@gmail.com>"
 LABEL org.opencontainers.image.created="2025-06-22"
